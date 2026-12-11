@@ -6,7 +6,7 @@ import random
 import logging
 import threading
 
-# ================= إعداد السجلات ==================
+# ================== إعداد السجلات ==================
 logging.basicConfig(
     level=logging.INFO,
     format='[%(asctime)s] [%(threadName)s] %(message)s',
@@ -94,12 +94,17 @@ def run_account_bot(account):
                 streak = data.get("gate", {}).get("streak", 0)
                 logger.info(f"💰 [{acc_name}] مبروك! ربحت: {amt:.6f} ₽ | سلسلة: {streak}")
                 wait_time = 305
+                
             elif res.status_code == 429 and "gate" in data:
                 wait_time = int((data["gate"]["readyAt"] - int(time.time()*1000))/1000) + random.randint(2, 4)
                 logger.info(f"⏳ [{acc_name}] يجب الانتظار: {wait_time//60} دقيقة و {wait_time%60} ثانية")
+                
+            # 🚨 التعديل الجديد: التعامل مع إشارة الكابتشا الوهمية
             elif data.get("gate", {}).get("captchaRequired"):
-                logger.warning(f"🚨 [{acc_name}] مطلوب كابتشا! البوت لهذا الحساب توقف.")
-                break
+                logger.warning(f"⚠️ [{acc_name}] السيرفر أرسل إشارة حظر (كابتشا). انتظار 30 ثانية وإعادة المحاولة...")
+                time.sleep(30)
+                continue # إعادة المحاولة بدون الخروج من الحلقة
+                
             else:
                 logger.warning(f"⚠️ [{acc_name}] رد غير متوقع: {data}")
                 wait_time = 30
