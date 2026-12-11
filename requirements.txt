@@ -1,6 +1,1 @@
-telethon
-python-telegram-bot
-aiohttp
-httpx
-cryptography
 requests
