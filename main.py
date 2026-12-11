@@ -6,7 +6,7 @@ import random
 import logging
 import threading
 
-# ================== إعداد السجلات ==================
+# ================= إعداد السجلات ==================
 logging.basicConfig(
     level=logging.INFO,
     format='[%(asctime)s] [%(threadName)s] %(message)s',
