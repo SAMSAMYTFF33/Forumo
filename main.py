@@ -34,7 +34,7 @@ def ios_headers():
         "Referer": "https://buxu.me/login"
     }
 
-# ================== توزيع البروكسي ==================
+# ================= توزيع البروكسي ==================
 PROXY_CONFIGS = {
     "xcataloni78@gmail.com":    {"ip": "45.38.107.97:6014",   "user": "lmgeodgo", "pass": "9zcdb45r3q6v", "sub": "lmgeodgo"},
     "france260026@gmail.com":   {"ip": "198.23.243.226:6361", "user": "lmgeodgo", "pass": "9zcdb45r3q6v", "sub": "lmgeodgo"},
