@@ -3,7 +3,6 @@ import time
 import uuid
 import logging
 import threading
-import random
 
 logging.basicConfig(
     level=logging.INFO,
@@ -25,39 +24,14 @@ def android_headers(device_model, android_version="14"):
         "Referer": "https://buxu.me/login"
     }
 
-def ios_headers():
-    return {
-        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
-        "Origin": "https://buxu.me",
-        "Referer": "https://buxu.me/login"
-    }
-
 # ================= توزيع البروكسي ==================
 PROXY_CONFIGS = {
-    "xcataloni78@gmail.com":    {"ip": "45.38.107.97:6014",   "user": "lmgeodgo", "pass": "9zcdb45r3q6v", "sub": "lmgeodgo"},
-    "france260026@gmail.com":   {"ip": "198.23.243.226:6361", "user": "lmgeodgo", "pass": "9zcdb45r3q6v", "sub": "lmgeodgo"},
-    "lolaoliver344@gmail.com":  {"ip": "38.154.185.97:6370",  "user": "lmgeodgo", "pass": "9zcdb45r3q6v", "sub": "lmgeodgo"},
-    "samsamytff@gmail.com":     {"ip": "198.46.161.42:5092",  "user": "xhyajcsm", "pass": "ma7sxvrvrtrp", "sub": "xhyajcsm"},
-    "ivanoliver9945@gmail.com": {"ip": "64.137.10.153:5803",  "user": "xhyajcsm", "pass": "ma7sxvrvrtrp", "sub": "xhyajcsm"},
-    "azaa29114@gmail.com":      {"ip": "104.164.49.38:7693",  "user": "xhyajcsm", "pass": "ma7sxvrvrtrp", "sub": "xhyajcsm"},
-    "bizo36861@gmail.com":      {"ip": "23.26.71.145:5628",   "user": "kqdwgasw", "pass": "lqcuskfjlt0g", "sub": "kqdwgasw"},
-    "monasamytrr@gmail.com":    {"ip": "104.239.107.47:5699", "user": "kqdwgasw", "pass": "lqcuskfjlt0g", "sub": "kqdwgasw"},
+    # miricanmoroco@gmail.com → بدون بروكسي (IP محلي)
 }
-# miricanmoroco@gmail.com → بدون بروكسي (IP محلي)
 
 # ================== الحسابات ==================
 ACCOUNTS = [
-    {"name": "Samsung-A54",   "email": "miricanmoroco@gmail.com", "password": "AjwX@3SVMctzTqj", "headers": android_headers("SM-A546B", "14")},
-    {"name": "iPhone-14Pro",  "email": "xcataloni78@gmail.com",   "password": "HAMZA-BOUTAHER78", "headers": ios_headers()},
-    {"name": "Samsung-S23U",  "email": "france260026@gmail.com",  "password": "france260026",     "headers": android_headers("SM-S918B", "14")},
-    {"name": "iPhone-15Pro",  "email": "lolaoliver344@gmail.com", "password": "lolaoliver344",    "headers": ios_headers()},
-    {"name": "Redmi-Note13",  "email": "samsamytff@gmail.com",    "password": "samsamytff",       "headers": android_headers("2312DRA50G", "13")},
-    {"name": "Pixel-8",       "email": "ivanoliver9945@gmail.com","password": "ivano99",          "headers": android_headers("Pixel 8", "14")},
-    {"name": "iPhone-13",     "email": "azaa29114@gmail.com",     "password": "azaa29114",        "headers": ios_headers()},
-    {"name": "Huawei-P30Pro", "email": "bizo36861@gmail.com",     "password": "bizo36861",        "headers": android_headers("VOG-L29", "10")},
-    {"name": "OnePlus-11",    "email": "monasamytrr@gmail.com",   "password": "monasamytrr",      "headers": android_headers("CPH2449", "14")},
+    {"name": "Samsung-A54", "email": "miricanmoroco@gmail.com", "password": "AjwX@3SVMctzTqj", "headers": android_headers("SM-A546B", "14")},
 ]
 
 URLS = {
@@ -253,7 +227,7 @@ if __name__ == "__main__":
     tasks_stagger  = TASKS_CYCLE / n
 
     print("="*70)
-    print(f"🌐 نظام {n} حسابات (8 بروكسي + 1 IP محلي)".center(70))
+    print(f"🌐 نظام {n} حساب".center(70))
     print("="*70)
 
     print("\n📋 توزيع البروكسي:")
