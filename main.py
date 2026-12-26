@@ -24,14 +24,25 @@ def android_headers(device_model, android_version="14"):
         "Referer": "https://buxu.me/login"
     }
 
+def ios_headers():
+    return {
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+        "Origin": "https://buxu.me",
+        "Referer": "https://buxu.me/login"
+    }
+
 # ================= توزيع البروكسي ==================
 PROXY_CONFIGS = {
+    "xcataloni78@gmail.com": {"ip": "45.38.107.97:6014", "user": "lmgeodgo", "pass": "9zcdb45r3q6v", "sub": "lmgeodgo"},
     # miricanmoroco@gmail.com → بدون بروكسي (IP محلي)
 }
 
 # ================== الحسابات ==================
 ACCOUNTS = [
-    {"name": "Samsung-A54", "email": "miricanmoroco@gmail.com", "password": "AjwX@3SVMctzTqj", "headers": android_headers("SM-A546B", "14")},
+    {"name": "Samsung-A54",  "email": "miricanmoroco@gmail.com", "password": "AjwX@3SVMctzTqj",  "headers": android_headers("SM-A546B", "14")},
+    {"name": "iPhone-14Pro", "email": "xcataloni78@gmail.com",   "password": "HAMZA-BOUTAHER78", "headers": ios_headers()},
 ]
 
 URLS = {
@@ -227,7 +238,7 @@ if __name__ == "__main__":
     tasks_stagger  = TASKS_CYCLE / n
 
     print("="*70)
-    print(f"🌐 نظام {n} حساب".center(70))
+    print(f"🌐 نظام {n} حساب (1 بروكسي + 1 IP محلي)".center(70))
     print("="*70)
 
     print("\n📋 توزيع البروكسي:")
